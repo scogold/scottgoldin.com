@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scott Goldin</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a machine learning engineer, with projects, work history, education and contact links. It opens on a deep blue orbital scene with a small satellite, then lists research projects with a survival chart, a vertical career timeline, and education. Also called a personal site, resume site or developer portfolio.">
+<meta name="description" content="Scott Goldin is an ML engineer working on reinforcement learning, NLP and fine-tuning large models on limited hardware.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2a8a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23fff'%3ESG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a personal site, calm and confident, for hiring managers
+   IDEA   a mission trajectory: one launch line that runs from school to ML engineering
+   PICTURE an orbital scene, Earth's limb with a CubeSat on its orbit, full bleed behind the name
+   COLOUR deep cobalt sky, white page, sky blue support, coral signal accent
+   TYPE   Space Grotesk for display, Inter for text
+   LAYOUT hero band full bleed with name in the quiet left sky; below, projects grid, trajectory timeline, education, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f1f);--ink:light-dark(#0d1324,#e8edf8);--soft:light-dark(#4a5470,#a7b2cc);--line:light-dark(#dfe5f2,#222c47);--panel:light-dark(#f3f6fd,#111a33);--blue:light-dark(#1747d6,#7aa2ff);--sky:#9cc9ff;--coral:light-dark(#e8462a,#ff7a5c);--deep:#0c2a8a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);text-wrap:balance}
+h3{font-size:20px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav a{color:#dfe8ff;text-decoration:none;font-size:15px;padding:6px 0;display:inline-block}
+nav a:hover{color:#fff;text-decoration:underline}
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden;min-height:min(78svh,680px);display:grid;align-items:end}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding:clamp(80px,12vw,160px) max(5vw,16px) clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(48px,8vw,88px);line-height:1}
+.hero .role{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;font-size:clamp(24px,3vw,32px);margin:14px 0 0;color:#fff}
+.hero .lede{font-size:clamp(17px,1.8vw,20px);max-width:34ch;margin:8px 0 26px;color:#e3ebff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid #fff;color:#fff}
+.btn.primary{background:#fff;color:var(--deep)}
+.btn:hover{background:var(--coral);border-color:var(--coral);color:#fff}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about p{font-size:17px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px}
+.facts div{background:var(--panel);border-radius:12px;padding:14px 16px}
+.facts strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:26px;color:var(--blue)}
+.facts span{font-size:14px;color:var(--soft)}
+.alt{background:var(--panel)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:28px}
+.head p{color:var(--soft);max-width:52ch;margin:0}
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);margin-bottom:20px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--coral);margin-bottom:8px}
+.feature h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-weight:600}
+.links a{min-height:44px;display:inline-flex;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0;list-style:none}
+.chips li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--panel);color:var(--soft)}
+.story{margin:0 0 12px}.story dt{font:600 13px/1.3 Inter,sans-serif;color:var(--soft);margin-top:10px}.story dd{margin:2px 0 0}
+.contact .mail{font-size:18px;color:#fff;margin:22px 0 0}.contact .mail span{color:#b9c8f2}
+.chart h4{margin:0 0 4px;font:600 15px/1.3 Inter,sans-serif}
+.chart small{display:block;color:var(--soft);font-size:13px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.bar{height:16px;border-radius:4px;background:var(--line)}
+.bar i{display:block;height:100%;border-radius:4px;background:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.row.hi .bar i{background:var(--coral)}
+.row.hi{font-weight:600}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column}
+.card h3{margin-bottom:10px}
+.card p{color:var(--ink)}
+.card .links{margin-top:auto;padding-top:6px}
+.track{list-style:none;margin:0;padding:0;position:relative}
+.track::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:4px;border-radius:2px;background:linear-gradient(var(--coral),var(--blue))}
+.track>li{position:relative;padding:0 0 34px 48px}
+.track>li::before{content:"";position:absolute;left:3px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--blue)}
+.track>li.now::before{border-color:var(--coral)}
+.when{font-size:14px;color:var(--soft);white-space:nowrap}
+.track h3{margin:2px 0 2px}
+.org{font-weight:600;color:var(--soft);margin-bottom:8px}
+.track ul{margin:6px 0 0;padding-left:18px;max-width:70ch}
+.track ul li{margin:4px 0}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 32px;margin-top:36px}
+.skills h3{font-size:16px;margin-bottom:6px}
+.skills p{color:var(--soft);font-size:15px}
+.contact{background:var(--deep);color:#fff}
+.contact h2{color:#fff}
+.contact p{color:#dfe8ff;font-size:18px;max-width:52ch}
+footer{background:var(--deep);color:#b9c8f2;font-size:14px;border-top:1px solid #23409e}
+footer .wrap{padding:18px max(5vw,16px)}
+@media(max-width:860px){.about,.feature{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav ul{gap:2px 14px}nav a{font-size:14px}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.2em;font-size:13px}.track>li{padding-left:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#sat{animation:none!important}}
+#sat{animation:drift 14s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+@keyframes drift{from{transform:translate(0,0) rotate(-6deg)}to{transform:translate(-18px,10px) rotate(4deg)}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Scott Goldin</b>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg viewBox="0 0 1600 800" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a2172"/><stop offset="1" stop-color="#1747d6"/></linearGradient>
+      <radialGradient id="earth" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#5fa8ff"/><stop offset=".55" stop-color="#1d5fd8"/><stop offset="1" stop-color="#0b2a7a"/></radialGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset=".86" stop-color="#9cc9ff" stop-opacity=".55"/><stop offset="1" stop-color="#9cc9ff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3f8f"/><stop offset="1" stop-color="#121d52"/></linearGradient>
+      <pattern id="cells" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="url(#panel)"/><path d="M0 0H14V14" fill="none" stroke="#6f8de0" stroke-width="1.2"/></pattern>
+    </defs>
+    <rect width="1600" height="800" fill="url(#sky)"/>
+    <g id="stars"></g>
+    <circle cx="1420" cy="1240" r="760" fill="url(#glow)"/>
+    <circle cx="1420" cy="1240" r="700" fill="url(#earth)"/>
+    <path d="M760 900 C 900 420, 1500 300, 1760 360" fill="none" stroke="#c9dcff" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <path d="M820 820 C 980 470, 1420 380, 1700 420" fill="none" stroke="#ff7a5c" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>
+    <g id="sat" transform="translate(1180 300)">
+      <ellipse cx="0" cy="118" rx="70" ry="10" fill="#06123d" opacity=".0"/>
+      <rect x="-150" y="-22" width="110" height="56" rx="3" fill="url(#cells)" stroke="#9cb4f5" stroke-width="2"/>
+      <rect x="40" y="-22" width="110" height="56" rx="3" fill="url(#cells)" stroke="#9cb4f5" stroke-width="2"/>
+      <rect x="-42" y="2" width="4" height="8" fill="#c7d3f5"/><rect x="38" y="2" width="4" height="8" fill="#c7d3f5"/>
+      <rect x="-38" y="-40" width="76" height="92" rx="5" fill="#d9e1f2"/>
+      <rect x="-38" y="-40" width="24" height="92" rx="5" fill="#ffffff"/>
+      <rect x="14" y="-40" width="24" height="92" rx="5" fill="#aeb9d6"/>
+      <rect x="-26" y="-26" width="52" height="34" rx="3" fill="url(#cells)"/>
+      <circle cx="0" cy="30" r="9" fill="#1b2a66"/><circle cx="-3" cy="27" r="3" fill="#7fa6ff"/>
+      <path d="M0 -40 V -70" stroke="#d9e1f2" stroke-width="3"/><circle cx="0" cy="-73" r="5" fill="#ff7a5c"/>
+    </g>
+    <g fill="none" stroke="#ff7a5c" stroke-linecap="round" opacity=".7">
+      <path d="M1222 214 a 28 28 0 0 1 28 -28" stroke-width="3"/>
+      <path d="M1226 230 a 46 46 0 0 1 46 -46" stroke-width="3" opacity=".6"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <h1>Scott Goldin</h1>
+    <p class="role">ML Engineer</p>
+    <p class="lede">Working on reinforcement learning, NLP and fine-tuning large models on limited hardware.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/scott-goldin">LinkedIn</a>
+      <a class="btn" href="https://github.com/scogold">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about" class="band">
+  <div class="wrap about">
+    <h2>About me</h2>
+    <div>
+      <p>I'm finishing an M.S. in Machine Learning at UT Austin. My recent work spans reinforcement learning, NLP and retrieval: a study on teaching a language model to dose chemotherapy, a model that assigns ICD-10 codes to clinical notes, and an offline assistant for a rural clinic.</p>
+      <p>I do my best work when a model has to hold up under real constraints, like a single consumer GPU, no internet connection, or a reward function that doesn't quite say what you meant. Before grad school I interned at ICR, a defense and aerospace firm, and at Vinesight, building data and NLP pipelines.</p>
+      <div class="facts">
+        <div><strong>M.S. ML</strong><span>UT Austin, May 2027</span></div>
+        <div><strong>2 papers</strong><span>RL dosing and QA robustness</span></div>
+        <div><strong>2 internships</strong><span>defense data and NLP</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="band alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Projects</h2>
+      <p>Research and engineering from my master's program and my own time. Code and write-ups are on GitHub.</p>
+    </div>
+
+    <article class="feature">
+      <div>
+        <span class="tag">Research paper, 2026</span>
+        <h3>Teaching a language model to dose chemotherapy with reinforcement learning</h3>
+        <dl class="story">
+          <dt>The problem</dt>
+          <dd>Chemotherapy doses are mostly scaled by body surface area and adjusted in fixed steps, often after toxicity has already shown up. My research partner Tasnim Alam and I wanted to know whether a language model could learn to adapt doses to each patient through reinforcement learning.</dd>
+          <dt>What we tried</dt>
+          <dd>We wrote each simulated patient's state as a text prompt and fine-tuned Qwen3 8B and MedGemma 4B with PPO. 4-bit quantization and LoRA adapters kept training on a single 16 GB GPU.</dd>
+          <dt>What we found</dt>
+          <dd>The simulator's own reward paid policies to let hard-to-treat patients die, and one of our models learned to stop treating them. Adding a death penalty to the reward fixed it. MedGemma then kept 85 of 100 test patients alive, up from 54 untrained, matching full-dose chemotherapy with half the drug. A small conventional PPO agent did just as well with less drug, and the paper says so.</dd>
+        </dl>
+        <ul class="chips"><li>PPO</li><li>LLM fine-tuning</li><li>QLoRA</li><li>Reward design</li><li>Healthcare</li></ul>
+        <div class="links">
+          <a href="https://github.com/scogold/LLM-Based-Reinforcement-Learning-for-Chemo-Dosing">Code and paper</a>
+        </div>
+      </div>
+      <div class="chart" role="figure" aria-label="Patients alive out of 100 unseen test patients, by dosing policy">
+        <h4>Patients alive, out of 100 unseen test patients</h4>
+        <small>The same simulated patients for every policy. The coral bar is the trained language model.</small>
+        <div id="surv"></div>
+      </div>
+    </article>
+
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Clinical tool</span>
+        <h3>Goldilocks: an offline clinical assistant</h3>
+        <dl class="story">
+          <dt>The problem</dt>
+          <dd>Staff at a rural clinic in Guatemala can't count on an internet connection, but they still need quick answers from approved medical protocols.</dd>
+          <dt>What I built</dt>
+          <dd>An offline retrieval-augmented assistant that runs on a laptop with Ollama and open-weight models. It takes questions in Spanish or English and answers in Spanish with document and page citations.</dd>
+          <dt>Where it is now</dt>
+          <dd>It was piloted at the clinic, and physician feedback is shaping the next version. The code is open source.</dd>
+        </dl>
+        <ul class="chips"><li>RAG</li><li>Ollama</li><li>Streamlit</li><li>Offline</li></ul>
+        <div class="links"><a href="https://github.com/scogold/Goldilocks-Offline-Clinical-Medicine-Agent">Code</a></div>
+      </article>
+      <article class="card">
+        <span class="tag">Clinical NLP</span>
+        <h3>ICD-10 coding on limited GPU memory</h3>
+        <dl class="story">
+          <dt>The problem</dt>
+          <dd>Assigning ICD-10 codes to clinical notes is slow, manual work, and there are about 70,000 possible codes to choose from.</dd>
+          <dt>What I built</dt>
+          <dd>A ModernBERT-large encoder fine-tuned for multi-label classification over long clinical text.</dd>
+          <dt>What made it work</dt>
+          <dd>The whole pipeline trains on a single GPU, which took QLoRA, mixed precision, gradient checkpointing and gradient accumulation.</dd>
+        </dl>
+        <ul class="chips"><li>Transformers</li><li>QLoRA</li><li>Multi-label</li></ul>
+        <div class="links"><a href="https://github.com/scogold/ICD-10-Classifier">Code</a></div>
+      </article>
+      <article class="card">
+        <span class="tag">NLP research</span>
+        <h3>HybridDatasetQA</h3>
+        <dl class="story">
+          <dt>The problem</dt>
+          <dd>Question-answering models pick up shortcuts in their training data and struggle on adversarial or unfamiliar questions.</dd>
+          <dt>What I tried</dt>
+          <dd>Controlled experiments that mix targeted adversarial examples into the training set, plus an LLM-driven pipeline that sorts model errors into five categories.</dd>
+          <dt>What I found</dt>
+          <dd>Changing the training data alone gave modest robustness gains. The full write-up is in the repo.</dd>
+        </dl>
+        <ul class="chips"><li>Question answering</li><li>Robustness</li><li>Error analysis</li></ul>
+        <div class="links"><a href="https://github.com/scogold/HybridDatasetQA">Code and paper</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Experience</h2>
+      <p>Two years teaching computer science and advising a student satellite team, plus industry internships in defense and NLP.</p>
+    </div>
+    <ol class="track">
+      <li>
+        <span class="when">Aug 2024 to June 2026</span>
+        <h3>Computer Science Teacher</h3>
+        <div class="org">DSST Montview High School, Denver</div>
+        <ul>
+          <li>Taught AP Computer Science A, AP Computer Science Principles and intro CS to about 130 students a year.</li>
+          <li>My students had the highest AP pass rate of the network's 16 schools.</li>
+          <li>Served as tech lead on the teacher leadership committee and advised school leadership on AI policy.</li>
+        </ul>
+      </li>
+      <li class="now">
+        <span class="when">Aug 2024 to present</span>
+        <h3>Faculty Advisor, Student CubeSat Program</h3>
+        <div class="org">DSST Montview High School, Denver (volunteer since 2026)</div>
+        <ul>
+          <li>Advised an 18-student team across hardware, software, telemetry and science subteams.</li>
+          <li>Led the program's move from kit satellites to fully custom builds.</li>
+          <li>Organized two high-altitude balloon launches of student-built CubeSats.</li>
+          <li>Supported the bid that got the team accepted to a 2027 rideshare launch to low Earth orbit.</li>
+          <li>Coordinated partner support from NASA, Lockheed Martin, BAE Systems and CDOT.</li>
+        </ul>
+      </li>
+      <li>
+        <span class="when">Summer 2024</span>
+        <h3>Director</h3>
+        <div class="org">Silicon STEM Academy, Denver</div>
+        <ul>
+          <li>Ran a summer STEM camp program across three locations, including hiring and managing staff.</li>
+        </ul>
+      </li>
+      <li>
+        <span class="when">June to Aug 2023</span>
+        <h3>Software Engineering Intern</h3>
+        <div class="org">ICR, defense and aerospace engineering</div>
+        <ul>
+          <li>Built a neural-network-driven synthetic data pipeline that generated millions of data points, with validation tooling to measure fidelity against ground truth.</li>
+          <li>Made the synthetic data available through an Elasticsearch database and a GIS-based web front end.</li>
+        </ul>
+      </li>
+      <li>
+        <span class="when">June to Aug 2022</span>
+        <h3>Software and Data Engineering Intern</h3>
+        <div class="org">Vinesight</div>
+        <ul>
+          <li>Engineered a real-time NLP monitoring pipeline that classified about 3 million social media posts a day for toxic content and disinformation.</li>
+          <li>Built doxxing-detection and warning systems to help keep clients safe.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="education" class="band alt">
+  <div class="wrap">
+    <div class="head"><h2>Education</h2></div>
+    <div class="edu">
+      <article class="card">
+        <span class="tag">Expected May 2027</span>
+        <h3>M.S., Machine Learning</h3>
+        <div class="org">The University of Texas at Austin</div>
+        <p>Coursework in reinforcement learning, optimization, deep learning, advances in deep learning, deep generative models, natural language processing, and AI in healthcare.</p>
+      </article>
+      <article class="card">
+        <span class="tag">June 2024</span>
+        <h3>B.S., Computer Science</h3>
+        <div class="org">University of Denver</div>
+        <p>Minors in mathematics, entrepreneurship and international studies.</p>
+      </article>
+    </div>
+    <div class="skills">
+      <div><h3>Machine learning</h3><p>PyTorch, Hugging Face, TensorFlow, scikit-learn, reinforcement learning, VLMs, RAG, QLoRA, quantization, CUDA, Ollama, MCP</p></div>
+      <div><h3>Languages</h3><p>Python, C and C++ (including embedded), Java, SQL, JavaScript, TypeScript</p></div>
+      <div><h3>Tools and hardware</h3><p>Linux, Git, AWS, GCP, Docker, Kubernetes, TensorBoard, microcontrollers, soldering, 3D printing, CAD</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I'm looking for my next role in machine learning, and I'm always happy to talk about the work.</p>
+    <p class="mail"><span>Email:</span> scottzgoldin2 _at_ gmail.com</p>
+    <div class="btns" style="margin-top:22px">
+      <a class="btn primary" href="https://www.linkedin.com/in/scott-goldin">LinkedIn</a>
+      <a class="btn" href="https://github.com/scogold">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Scott Goldin, Denver, Colorado</div></footer>
+
+<script>
+{
+  const data=[
+    ["No drug",39,0],
+    ["Half dose",66,0],
+    ["MedGemma, untrained",54,0],
+    ["MedGemma + PPO",85,1],
+    ["Full dose",85,0]
+  ];
+  const el=document.getElementById('surv');
+  if(el){el.innerHTML=data.map(([n,v,h])=>`<div class="row${h?' hi':''}"><span>${n}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join('');}
+  const g=document.getElementById('stars');
+  if(g){let s=7,out='';const r=()=>(s=s*16807%2147483647)/2147483647;
+    for(let i=0;i<120;i++){const x=(r()*1600).toFixed(0),y=(r()*620).toFixed(0),rad=(r()*1.6+.4).toFixed(2),o=(r()*.6+.25).toFixed(2);out+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="#fff" opacity="${o}"/>`}
+    g.innerHTML=out;}
+}
+</script>
+</body>
+</html>
