@@ -202,6 +202,31 @@ footer .wrap{padding:18px max(5vw,16px)}
       </div>
     </article>
 
+    <article class="feature">
+      <div>
+        <span class="tag">Independent project, 2026</span>
+        <h3>Vocal Detector: who is singing, and when</h3>
+        <dl class="story">
+          <dt>Problem</dt>
+          <dd>Given any live-performance video, with an unknown number of performers, genre, or camera work, output each time range where someone is singing and which person on screen it is.</dd>
+          <dt>Approach</dt>
+          <dd>Two stages built from open-weight models. Audio decides when: Demucs separates the vocals, then CREPE pitch and an AST audio tagger feed a calibrated combiner. Video decides who: InsightFace tracks and clusters faces, and mouth movement is matched against the separated vocals. A Viterbi pass picks one singer at a time, plus a harmony singer when two voices overlap. I built a 20-clip labeled dataset to tune on 12 clips and test on 8 held-out clips from other bands.</dd>
+          <dt>Results</dt>
+          <dd>On the held-out bands, singing detection scores 0.92 F1, and when one person is singing, it picks the right one 83% of the time. After profiling, I ran face analysis only where the audio heard singing and reused face embeddings within a track. That took it from 3.0&times; to 6.8&times; faster than real time with no loss in accuracy; a faster profile reaches 9.6&times;. Deployed as a GPU job API on Modal, with a public web demo.</dd>
+        </dl>
+        <ul class="chips"><li>Audio ML</li><li>Computer vision</li><li>Model cascades</li><li>Inference optimization</li><li>Modal</li></ul>
+        <div class="links">
+          <a href="/vocaldetector/">Try it live</a>
+          <a href="https://github.com/scogold/VisionAudio-Vocal-Detector">Code</a>
+        </div>
+      </div>
+      <div class="chart" role="figure" aria-label="Processing speed, times faster than real time, by version">
+        <h4>Speed, &times; faster than real time</h4>
+        <small>5-minute concert clips on one GPU. Coral: after efficiency work, at the same accuracy.</small>
+        <div id="speed"></div>
+      </div>
+    </article>
+
     <div class="grid">
       <article class="card">
         <span class="tag">Clinical tool</span>
@@ -359,6 +384,8 @@ footer .wrap{padding:18px max(5vw,16px)}
   ];
   const el=document.getElementById('surv');
   if(el){el.innerHTML=data.map(([n,v,h])=>`<div class="row${h?' hi':''}"><span>${n}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join('');}
+  const sp=document.getElementById('speed');
+  if(sp){sp.innerHTML=[["Baseline",3.0,0],["Optimized",6.8,1],["Fast profile",9.6,0]].map(([n,v,h])=>`<div class="row${h?' hi':''}"><span>${n}</span><div class="bar"><i style="width:${v*10}%"></i></div><b>${v.toFixed(1)}&times;</b></div>`).join('');}
   const g=document.getElementById('stars');
   if(g){let s=7,out='';const r=()=>(s=s*16807%2147483647)/2147483647;
     for(let i=0;i<120;i++){const x=(r()*1600).toFixed(0),y=(r()*620).toFixed(0),rad=(r()*1.6+.4).toFixed(2),o=(r()*.6+.25).toFixed(2);out+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="#fff" opacity="${o}"/>`}
